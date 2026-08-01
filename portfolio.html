@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annuru Balu — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1420;
+    --ink-2:#161E2E;
+    --paper:#F2F0EA;
+    --paper-dim:#C9C6BD;
+    --signal:#5FE1C9;
+    --noise:#8F7BF0;
+    --line: rgba(242,240,234,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--signal); color:var(--ink);}
+
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  .display{ font-family:'Fraunces', serif; }
+
+  a{ color:inherit; }
+
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 32px;
+    mix-blend-mode:difference;
+  }
+  .nav-name{ font-size:14px; letter-spacing:0.14em; text-transform:uppercase; }
+  .nav-links{ display:flex; gap:28px; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; }
+  .nav-links a{ text-decoration:none; opacity:0.75; transition:opacity .2s; }
+  .nav-links a:hover{ opacity:1; }
+
+  /* ---------- SIGNAL CANVAS (signature element) ---------- */
+  #signal-field{
+    position:fixed; inset:0; width:100%; height:100%; z-index:0; opacity:0.55;
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative; z-index:1;
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:80px; padding-bottom:60px;
+  }
+  .eyebrow{
+    font-size:12px; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--signal); margin-bottom:28px; display:flex; align-items:center; gap:12px;
+  }
+  .eyebrow::before{
+    content:''; width:26px; height:1px; background:var(--signal); display:inline-block;
+  }
+  h1.display{
+    font-size:clamp(46px, 8vw, 96px);
+    font-weight:500;
+    line-height:1.02;
+    letter-spacing:-0.01em;
+    max-width:900px;
+  }
+  h1.display em{
+    font-style:italic; font-weight:300; color:var(--paper-dim);
+  }
+  .hero-sub{
+    max-width:560px; margin-top:28px; font-size:17px; font-weight:300; color:var(--paper-dim);
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:28px; margin-top:44px;
+    font-size:13px; color:var(--paper-dim);
+  }
+  .hero-meta a{ text-decoration:none; border-bottom:1px solid transparent; transition:border-color .2s, color .2s; }
+  .hero-meta a:hover{ border-color:var(--signal); color:var(--signal); }
+  .hero-meta span.dim{ color:var(--paper-dim); }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{
+    position:relative; z-index:1;
+    padding:110px 0 0;
+    border-top:1px solid var(--line);
+  }
+  section:first-of-type{ border-top:none; }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:baseline; margin-bottom:52px;
+    gap:24px; flex-wrap:wrap;
+  }
+  .section-num{ font-size:13px; color:var(--signal); }
+  h2.section-title{
+    font-family:'Fraunces', serif; font-weight:500; font-size:clamp(28px,4vw,42px);
+  }
+  .section-tag{ font-size:12px; color:var(--paper-dim); letter-spacing:0.05em; max-width:260px; text-align:right; }
+
+  /* ---------- SUMMARY ---------- */
+  .summary-text{ font-size:19px; font-weight:300; max-width:760px; color:var(--paper); padding-bottom:110px; }
+  .summary-text .hl{ color:var(--signal); font-style:italic; font-family:'Fraunces', serif; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); margin-bottom:110px;
+  }
+  .skill-cell{ background:var(--ink); padding:28px 22px; }
+  .skill-cell .k-label{ font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--paper-dim); margin-bottom:14px; }
+  .skill-cell ul{ list-style:none; font-size:14.5px; }
+  .skill-cell li{ padding:5px 0; }
+  .skill-cell li::before{ content:'— '; color:var(--noise); }
+
+  /* ---------- EXPERIENCE ---------- */
+  .xp-row{
+    display:grid; grid-template-columns:170px 1fr; gap:32px;
+    padding:30px 0; border-top:1px solid var(--line);
+  }
+  .xp-row:last-child{ border-bottom:1px solid var(--line); margin-bottom:110px; }
+  .xp-date{ font-size:13px; color:var(--paper-dim); }
+  .xp-role{ font-size:20px; font-weight:500; margin-bottom:6px; }
+  .xp-org{ color:var(--noise); font-size:14px; margin-bottom:14px; font-style:italic; font-family:'Fraunces',serif; }
+  .xp-list{ list-style:none; font-size:14.5px; color:var(--paper-dim); }
+  .xp-list li{ padding:4px 0; padding-left:18px; position:relative; }
+  .xp-list li::before{ content:'▸'; position:absolute; left:0; color:var(--signal); }
+
+  /* ---------- PROJECT (signature card) ---------- */
+  .project-card{
+    position:relative; border:1px solid var(--line); padding:48px; margin-bottom:110px; overflow:hidden;
+  }
+  .project-tag{ font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--signal); margin-bottom:18px; }
+  .project-title{ font-family:'Fraunces',serif; font-weight:500; font-size:clamp(24px,3.4vw,34px); max-width:680px; line-height:1.15; margin-bottom:22px; }
+  .project-desc{ color:var(--paper-dim); font-size:15px; max-width:600px; margin-bottom:8px; }
+  .project-stack{ display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
+  .chip{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; border:1px solid var(--line); padding:6px 12px; color:var(--paper-dim); }
+  #noise-canvas{ position:absolute; top:0; right:0; width:280px; height:100%; opacity:0.9; pointer-events:none; }
+
+  /* ---------- EDUCATION / CERTS / LANGS grid ---------- */
+  .lower-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:64px; padding-bottom:110px; }
+  @media (max-width:760px){ .lower-grid{ grid-template-columns:1fr; } .skill-grid{ grid-template-columns:repeat(2,1fr);} }
+
+  .edu-block{ margin-bottom:28px; }
+  .edu-school{ font-size:18px; font-weight:500; }
+  .edu-degree{ color:var(--paper-dim); font-size:14px; margin-top:4px; }
+  .edu-score{ font-family:'IBM Plex Mono',monospace; color:var(--signal); font-size:13px; margin-top:8px; }
+
+  .cert-item{ display:flex; justify-content:space-between; border-top:1px solid var(--line); padding:16px 0; font-size:14px; }
+  .cert-item:last-child{ border-bottom:1px solid var(--line); }
+  .cert-item span.dim{ color:var(--paper-dim); font-family:'IBM Plex Mono',monospace; font-size:12px; }
+
+  .soft-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .soft-pill{ font-size:12.5px; border:1px solid var(--line); padding:7px 14px; border-radius:100px; color:var(--paper-dim); }
+
+  .lang-bar-wrap{ margin-top:14px; }
+  .lang-name{ display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; color:var(--paper-dim); }
+  .lang-bar{ height:2px; background:var(--line); position:relative; margin-bottom:20px; }
+  .lang-bar i{ position:absolute; top:0; left:0; height:100%; background:var(--signal); display:block; }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{
+    position:relative; z-index:1; border-top:1px solid var(--line);
+    padding:90px 0 60px;
+  }
+  .footer-title{ font-family:'Fraunces',serif; font-size:clamp(34px,6vw,64px); font-weight:500; max-width:600px; }
+  .footer-links{ display:flex; gap:40px; margin-top:44px; flex-wrap:wrap; }
+  .footer-links a{ text-decoration:none; font-size:14px; border-bottom:1px solid var(--paper-dim); padding-bottom:3px; transition:border-color .2s, color .2s; }
+  .footer-links a:hover{ color:var(--signal); border-color:var(--signal); }
+  .footer-bottom{ margin-top:80px; display:flex; justify-content:space-between; font-size:12px; color:var(--paper-dim); flex-wrap:wrap; gap:12px; }
+
+  @media (max-width:640px){
+    .xp-row{ grid-template-columns:1fr; gap:8px; }
+    .lower-grid{ gap:48px; }
+    .project-card{ padding:28px; }
+    #noise-canvas{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="signal-field"></canvas>
+
+<nav>
+  <div class="nav-name mono">ANNURU BALU</div>
+  <div class="nav-links">
+    <a href="#work">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow mono">Computer Science Engineering · Tirupati, India</div>
+  <h1 class="display">Building things that stay<br><em>legible under noise.</em></h1>
+  <p class="hero-sub">I'm a final-year CSE student who works across the stack — Python, Django, React, and MySQL — and spends the rest of my time asking how systems, from web apps to quantum circuits, hold their signal when the world adds interference.</p>
+  <div class="hero-meta mono">
+    <a href="mailto:baluannuru2005@gmail.com">baluannuru2005@gmail.com</a>
+    <a href="tel:9063692916">+91 90636 92916</a>
+    <a href="http://www.linkedin.com/in/balu-annuru-4603b7294" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <span class="dim">Open to entry-level developer roles</span>
+  </div>
+</header>
+
+<section class="wrap" id="summary">
+  <div class="section-head">
+    <div>
+      <div class="section-num mono">01 — Summary</div>
+      <h2 class="section-title">What I do</h2>
+    </div>
+    <div class="section-tag mono">FULL-STACK · REST APIs · APPLIED ML</div>
+  </div>
+  <p class="summary-text">Hands-on experience across <span class="hl">full-stack web development</span>, REST API design, and database management — from Django backends to React interfaces. Currently looking for an entry-level software developer role where I can build applications that scale.</p>
+
+  <div class="skill-grid">
+    <div class="skill-cell">
+      <div class="k-label mono">Programming</div>
+      <ul><li>Python</li></ul>
+    </div>
+    <div class="skill-cell">
+      <div class="k-label mono">Frontend</div>
+      <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+    </div>
+    <div class="skill-cell">
+      <div class="k-label mono">Backend</div>
+      <ul><li>Django</li></ul>
+    </div>
+    <div class="skill-cell">
+      <div class="k-label mono">Database & Tools</div>
+      <ul><li>MySQL</li><li>Git / GitHub</li><li>VS Code</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="experience">
+  <div class="section-head">
+    <div>
+      <div class="section-num mono">02 — Experience</div>
+      <h2 class="section-title">Internship</h2>
+    </div>
+    <div class="section-tag mono">JUL 2025 – SEP 2025</div>
+  </div>
+
+  <div class="xp-row">
+    <div class="xp-date mono">Jul – Sep 2025</div>
+    <div>
+      <div class="xp-role">Back-end Developer Intern</div>
+      <div class="xp-org">CodeGenius Innovations</div>
+      <ul class="xp-list">
+        <li>Developed backend modules using Django</li>
+        <li>Created REST APIs</li>
+        <li>Integrated a MySQL database</li>
+        <li>Tested and debugged applications</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="work">
+  <div class="section-head">
+    <div>
+      <div class="section-num mono">03 — Featured Project</div>
+      <h2 class="section-title">Noise in the machine</h2>
+    </div>
+    <div class="section-tag mono">RESEARCH · QUANTUM ML</div>
+  </div>
+
+  <div class="project-card">
+    <canvas id="noise-canvas"></canvas>
+    <div class="project-tag mono">Independent Research</div>
+    <div class="project-title">NoisyHQNNs: A Comprehensive Analysis of Noise Robustness and Noise Mitigation in Hybrid Quantum Neural Networks</div>
+    <p class="project-desc">Studied how noise affects Hybrid Quantum Neural Networks using quantum computing frameworks and simulators, then applied mitigation techniques to recover model performance.</p>
+    <p class="project-desc">Evaluated and compared results under noisy versus noiseless conditions to quantify where robustness holds — and where it breaks down.</p>
+    <div class="project-stack">
+      <span class="chip">Python</span>
+      <span class="chip">PyCharm</span>
+      <span class="chip">NumPy</span>
+      <span class="chip">Pandas</span>
+      <span class="chip">Matplotlib</span>
+      <span class="chip">Jupyter Notebook</span>
+      <span class="chip">Quantum Simulators</span>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="education">
+  <div class="section-head">
+    <div>
+      <div class="section-num mono">04 — Education & Credentials</div>
+      <h2 class="section-title">Foundations</h2>
+    </div>
+    <div class="section-tag mono">2022 — 2026</div>
+  </div>
+
+  <div class="lower-grid">
+    <div>
+      <div class="edu-block">
+        <div class="edu-school">Siddarth Institute of Engineering and Technology</div>
+        <div class="edu-degree">B.Tech, Computer Science Engineering · 2022 – 2026</div>
+        <div class="edu-score">CGPA 7.2</div>
+      </div>
+
+      <div style="margin-top:56px;">
+        <div class="k-label mono" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--paper-dim); font-size:11px; margin-bottom:6px;">Certificates & Workshops</div>
+        <div class="cert-item"><span>NPTEL — Introduction to Database Systems</span><span class="dim">2022–2026</span></div>
+        <div class="cert-item"><span>Skilled Deep Learning Workshop</span><span class="dim">Nov 2025–Mar 2026</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div>
+        <div class="k-label mono" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--paper-dim); font-size:11px; margin-bottom:14px;">Soft Skills</div>
+        <div class="soft-row">
+          <span class="soft-pill">Team Work</span>
+          <span class="soft-pill">Communication</span>
+          <span class="soft-pill">Time Management</span>
+          <span class="soft-pill">Critical Thinking</span>
+        </div>
+      </div>
+
+      <div style="margin-top:48px;">
+        <div class="k-label mono" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--paper-dim); font-size:11px; margin-bottom:4px;">Languages</div>
+        <div class="lang-bar-wrap">
+          <div class="lang-name"><span>English</span></div>
+          <div class="lang-bar"><i style="width:88%"></i></div>
+          <div class="lang-name"><span>Telugu</span></div>
+          <div class="lang-bar"><i style="width:100%"></i></div>
+          <div class="lang-name"><span>Hindi</span></div>
+          <div class="lang-bar"><i style="width:60%"></i></div>
+          <div class="lang-name"><span>Tamil</span></div>
+          <div class="lang-bar"><i style="width:55%"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap" id="contact">
+  <div class="eyebrow mono">Let's talk</div>
+  <div class="footer-title">Looking for a developer<br>who reads the signal?</div>
+  <div class="footer-links mono">
+    <a href="mailto:baluannuru2005@gmail.com">baluannuru2005@gmail.com</a>
+    <a href="tel:9063692916">+91 90636 92916</a>
+    <a href="http://www.linkedin.com/in/balu-annuru-4603b7294" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="footer-bottom mono">
+    <span>Annuru Balu — Tirupati, India</span>
+    <span>Built from resume data</span>
+  </div>
+</footer>
+
+<script>
+// Background signal field: noisy points on the left resolving into a clean sine wave on the right.
+(function(){
+  const canvas = document.getElementById('signal-field');
+  const ctx = canvas.getContext('2d');
+  let w, h;
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  let t = 0;
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    const midY = h*0.5;
+    const amp = h*0.08;
+    const points = 140;
+    ctx.lineWidth = 1;
+
+    // signal line, jittery on the left, clean on the right
+    ctx.beginPath();
+    for(let i=0;i<=points;i++){
+      const x = (i/points)*w;
+      const progress = i/points; // 0 = noisy, 1 = clean
+      const noiseAmt = (1-progress) * 26 * Math.sin(i*1.7 + t*2.3) * Math.random()*0.6;
+      const clean = Math.sin((i*0.19) + t) * amp;
+      const y = midY + clean + noiseAmt*(1-progress);
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    const grad = ctx.createLinearGradient(0,0,w,0);
+    grad.addColorStop(0, 'rgba(143,123,240,0.35)');
+    grad.addColorStop(1, 'rgba(95,225,201,0.55)');
+    ctx.strokeStyle = grad;
+    ctx.stroke();
+
+    t += 0.006;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// Small noise-to-signal motif inside the project card
+(function(){
+  const canvas = document.getElementById('noise-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  function resize(){
+    canvas.width = canvas.clientWidth;
+    canvas.height = canvas.clientHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  let t = 0;
+  function draw(){
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0,0,w,h);
+    const cols = 18, rows = 26;
+    for(let c=0;c<cols;c++){
+      for(let r=0;r<rows;r++){
+        const progress = c/cols;
+        const baseX = (c/cols)*w;
+        const baseY = (r/rows)*h;
+        const jitter = (1-progress)*10;
+        const x = baseX + Math.sin(r*3+t+c)*jitter*0.5;
+        const y = baseY + Math.cos(c*2+t+r)*jitter*0.5;
+        const alpha = 0.15 + progress*0.35;
+        ctx.fillStyle = `rgba(95,225,201,${alpha})`;
+        ctx.fillRect(x,y,1.6,1.6);
+      }
+    }
+    t += 0.01;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+
+</body>
+</html>
